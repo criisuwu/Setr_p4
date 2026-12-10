@@ -1,3 +1,7 @@
+#include <Adafruit_MQTT.h>
+#include <Adafruit_MQTT_Client.h>
+#include <Adafruit_MQTT_FONA.h>
+
 /*
 * Copyright (C) 2022 by Roberto Calvo-Palomino
 *
@@ -21,11 +25,27 @@
 // Subject: Sistemas Empotrados y de Tiempo Real
 // Universidad Rey Juan Carlos, Spain
 
+//Config del grupo
+String TEAM_NAME = "RobotiKas";
+String TEAM_ID   = "19";
+
 // Define specific pins for Serial2.
 #define RXD2 33
 #define TXD2 4
 
+#define MQTT_TOPIC       "/SETR/2026/19/"
+
 #include <WiFi.h> //Wifi library
+
+//MQTT
+#define MQTT_SERVER "193.147.79.117"
+#define MQTT_PORT   21883
+#define MQTT_USER   ""
+#define MQTT_PASS   ""
+
+WiFiClient client;
+Adafruit_MQTT_Client mqtt(&client, MQTT_SERVER, MQTT_PORT, MQTT_USER, MQTT_PASS);
+Adafruit_MQTT_Publish eventPub = Adafruit_MQTT_Publish(&mqtt, MQTT_TOPIC); //Cambiar el nombre
 
 
 // Recommendation. The following information is sensitive. Better
@@ -39,6 +59,49 @@
 //SSID NAME
 const char* ssid = "eduroam"; // eduroam SSID
 
+bool MQTT_connect() {
+  if (mqtt.connected()) {
+    return true;
+  }
+  Serial.println("DEBUG: Conectando a MQTT...");
+
+  int8_t ret;
+  uint8_t retries = 5;
+
+  while ((ret = mqtt.connect()) != 0 && retries > 0) {
+    Serial.println("DEBUG: " + String(mqtt.connectErrorString(ret)));
+    Serial.println("DEBUG: Reintentando en 2 segundos...");
+    mqtt.disconnect();
+    delay(2000);
+    retries--;
+  }
+  if (mqtt.connected()) {
+    Serial.println("DEBUG: MQTT OK");
+    return true;
+  }
+  Serial.println("DEBUG: MQTT FALLO");
+  return false;
+}
+
+void publishEvent(const String& action, const String& extra = "") {
+  if (!MQTT_connect()) {
+    Serial.println("DEBUG: publishEvent abortado, MQTT no conectado"); //Cambiar
+    return;
+  }
+  String json = "{\"team_name\":\"" + TEAM_NAME + "\",\"id\":\"" + TEAM_ID + "\",\"action\":\"" + action + "\"";
+  if (extra.length() > 0) {
+    json += "," + extra;
+  }
+  json += "}";
+
+  Serial.println("DEBUG: publicando -> " + json);
+
+  if (!eventPub.publish(json.c_str())) {
+    Serial.println("DEBUG: ERROR al publicar");
+  } else {
+    Serial.println("DEBUG: publicado OK");
+  }
+}
 
 void setup() {
 
@@ -52,8 +115,7 @@ void setup() {
   
   Serial2.print("{ 'test': " + String(millis()) + " }");
   Serial.print("Messase sent! to Arduino");
-     
-  // Serial.begin(115200); //por si no da error
+
   delay(10);
   Serial.print(F("Connecting to network: "));
   Serial.println(ssid);
@@ -79,14 +141,15 @@ void loop() {
 
   yield();
 
+  MQTT_connect();
   if (Serial2.available()) {
 
     char c = Serial2.read();
     sendBuff += c;
     
     if (c == '}')  {            
-      Serial.print("Received data in serial port from Arduino: ");
-      Serial.println(sendBuff);
+      //Serial.print("Received data in serial port from Arduino: ");
+      //Serial.println(sendBuff);
 
       sendBuff = "";
     } 
