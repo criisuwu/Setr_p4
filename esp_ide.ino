@@ -103,6 +103,12 @@ void publishEvent(const String& action, const String& extra = "") {
   }
 }
 
+void arduinoMsg(const String& msg){
+  Serial.println("Mensaje del Arduino: " + msg);
+
+  
+}
+
 void setup() {
 
   // Regular serial connection to show traces for debug porpuses
