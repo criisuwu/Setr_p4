@@ -16,5 +16,6 @@ La info del FreeRTOS tambien la sacamos de los apuntes dados en clase.\
 Cogimos refencia para poder programar el FreeRTOS tambien de [FreeRTOs ejemplo](https://github.com/feilipu/avrfreertos/blob/master/DogBot/main.c)\
 [FreeRTOs repo con ejemplos](https://github.com/feilipu/avrfreertos/tree/master)\
 [Infrarojos](https://www.luisllamas.es/detectar-obstaculos-con-sensor-infrarrojo-y-arduino/)\
+[Ejemplo Queue](https://github.com/feilipu/Arduino_FreeRTOS_Library/blob/master/examples/ArrayQueue/ArrayQueue.ino)\
 \
 Hoy gestionamos la parte basica del siguelineas y ademas hemos empezado con la implementacion de las tareas del FreeRTOS.
