@@ -10,7 +10,8 @@ El segundo dia decidimos empezar por lo que seria lo que consideramos lo más co
 
 Como se complicaba lo de los mensajes hemos hecho primero lo basico del siguelineas de toda la vida
 
-[FreeRTOs](https://www.luisllamas.es/freertos-en-arduino-esp32-integracion/)\
+[FreeRTOs guia google](https://www.luisllamas.es/freertos-en-arduino-esp32-integracion/)\
+[FreeRTOs guia apuntes](https://www.freertos.org/Documentation/00-Overview)\
 [Infrarojos](https://www.luisllamas.es/detectar-obstaculos-con-sensor-infrarrojo-y-arduino/)\
 \
 Hoy gestionamos la parte basica del siguelineas y ademas hemos empezado con la implementacion de las tareas del FreeRTOS.
