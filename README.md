@@ -22,12 +22,12 @@ Ya que experimentalmente hemos estado viendo que el coche frenaba muy justito y 
 ###Funcionamiento base
 El coche espera hasta que se haya conectado el **MQTT** y el **Wifi** correctamente (en caso de que se llegara a perder alguna conexion hemos puesto una proteccion que hace que se intente reconectar). Después de que se envie un mensaje al arduino informando de que todo esta conectado realizamos el inicio de la vuelta donde medimos todos los datos necesarios y se van mandado o almacenando en las colas para cuando se active la tarea de comunicación. Como hemos mencionado anteriormente en caso de que se perdiera la linea se iniciaria un poceso de busqueda que consiste en girar sobre si mismo en la direccion que fue vista por ultima vez hasta que la vuelve a encontrar, de no ser el caso el coche seguiria con su funcionamiento normal hasta que detectara el objeto que indica el fin de vuelta y realiza la parada. Después de que el coche se para nosotras no desactivamos el MQTT ya que podria seguir habiendo mensajes en la cola.\
 \
-Los mesajes que mandamos entre el arduino y el ESP32 no son palabra si no letras que luego segun las identifica el ESP32 se transforman en el formato _JSON_ requerido para enviar los mensajes al MQTT. El significado son:\
-- **S** inicio de vuelta\
-- **L** linea perdida\
-- **I** inicio de busqueda\
-- **X** se para la busqueda\
-- **F** linea encontrada\
-- **O** obstaculo detectado (este se recibe tambien con la distancia hasta el obstaculo)\
-- **E** vuelta terminada (Se envia tambien con el tiempo de vuelta)\
-- **V** cuanta linea ha visto (si se pierde baja el porcentaje)\
+Los mesajes que mandamos entre el arduino y el ESP32 no son palabra si no letras que luego segun las identifica el ESP32 se transforman en el formato _JSON_ requerido para enviar los mensajes al MQTT. El significado son:
+- **S** inicio de vuelta
+- **L** linea perdida
+- **I** inicio de busqueda
+- **X** se para la busqueda
+- **F** linea encontrada
+- **O** obstaculo detectado (este se recibe tambien con la distancia hasta el obstaculo)
+- **E** vuelta terminada (Se envia tambien con el tiempo de vuelta)
+- **V** cuanta linea ha visto (si se pierde baja el porcentaje)
