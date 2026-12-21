@@ -31,3 +31,6 @@ Los mesajes que mandamos entre el arduino y el ESP32 no son palabra si no letras
 - **O** obstaculo detectado (este se recibe tambien con la distancia hasta el obstaculo)
 - **E** vuelta terminada (Se envia tambien con el tiempo de vuelta)
 - **V** cuanta linea ha visto (si se pierde baja el porcentaje)
+### Video
+[Video prueba del robot](https://youtube.com)
+
